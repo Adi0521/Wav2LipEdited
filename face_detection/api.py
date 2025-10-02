@@ -45,7 +45,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 class FaceAlignment:
     def __init__(self, landmarks_type, network_size=NetworkSize.LARGE,
-                 device='cuda', flip_input=False, face_detector='sfd', verbose=False):
+                 device='auto', flip_input=False, face_detector='sfd', verbose=False):
+        if device == 'auto':
+            device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
         self.device = device
         self.flip_input = flip_input
         self.landmarks_type = landmarks_type
